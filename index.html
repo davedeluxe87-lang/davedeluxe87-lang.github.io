@@ -1,62 +1,75 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BVB-Spieler im Überblick</title>
+<title>Schwarzgelbe Gesichter</title>
 <style>
-:root{--g:#fde100;--s:#111;color-scheme:light}
-body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:var(--s)}
-header{background:var(--g);padding:2rem 1rem;border-bottom:8px solid var(--s)}
-main,header div{max-width:900px;margin:auto}
-h1{margin:0;font-size:clamp(1.8rem,6vw,3rem)}
-main{padding:1rem}
-input{width:100%;box-sizing:border-box;padding:.7rem;font-size:1rem;border:2px solid var(--s);border-radius:6px}
-.t{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:1rem}
-th,td{text-align:left;padding:.55rem;border-bottom:1px solid #ddd}
-th{background:var(--s);color:var(--g)}
-th button{all:unset;cursor:pointer}
-th button:focus-visible{outline:2px solid var(--g)}
-tbody tr:hover{background:#fff8b8}
-small{color:#555}
+:root{--bg:#0d0d0f;--card:#19191d;--tx:#f5f5f2;--mu:#a5a5ad;--y:#fde100;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;padding:0 1.25rem}
+header{background:var(--y);color:#0d0d0f;padding:5rem 0 6rem;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+h1{font-size:clamp(2.8rem,10vw,7rem);line-height:.95;letter-spacing:-.04em;margin:0 0 1rem;font-weight:900}
+header p{font-size:1.2rem;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.5rem}
+input,select,.f{font:inherit;color:var(--tx);background:var(--card);border:1px solid #333;border-radius:99px;padding:.7rem 1.1rem}
+input{flex:1;min-width:200px}
+.f{cursor:pointer}.f[aria-pressed=true]{background:var(--y);color:#000;border-color:var(--y)}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+article{background:var(--card);border-radius:18px;padding:1.3rem;border:1px solid #2a2a30;transition:.2s}
+article:hover{transform:translateY(-4px);border-color:var(--y)}
+.n{font-size:3.2rem;font-weight:900;color:var(--y);line-height:1}
+h2{margin:.8rem 0 .2rem;font-size:1.25rem}
+small,dt,footer{color:var(--mu)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;margin:1rem 0 0;font-size:.9rem}dd{margin:0}
+footer{padding-top:3rem;padding-bottom:2rem;font-size:.9rem}footer a{color:var(--y)}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
 </style></head><body>
-<header><div><h1>Schwarzgelbe Gesichter</h1><p>Ausgewählte BVB-Spieler der letzten 40 Jahre</p></div></header>
-<main>
+<header><div class="w"><h1>Schwarzgelbe<br>Gesichter</h1><p>BVB-Spieler aus 40 Jahren. Such dir deine Helden.</p></div></header>
+<main class="w">
+<div class="bar">
 <input id="q" type="search" placeholder="Name oder Verein suchen" aria-label="Suchen">
-<div class="t"><table><thead><tr>
-<th><button data-i="0">Spieler ↕</button></th><th><button data-i="1">BVB-Spiele ↕</button></th><th><button data-i="2">Vorher ↕</button></th><th><button data-i="3">Heute ↕</button></th>
-</tr></thead><tbody id="b"></tbody></table></div>
-<p><small>Testseite, Stand Dezember 2026. Auswahl, keine vollständige Liste. Pflichtspiele, je nach Quelle leicht abweichend. * Zahl nicht nachgeprüft.</small></p>
-<footer><p>Private Webseite, kein Angebot von Borussia Dortmund.</p><p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></p></footer>
+<select id="s" aria-label="Sortierung"><option value="g">Meiste Spiele</option><option value="n">Name A–Z</option></select>
+</div>
+<div class="bar" id="f"></div>
+<p id="c" aria-live="polite"></p>
+<div id="g"></div>
 </main>
+<footer class="w">
+<p>Stand Dezember 2026. Auswahl, keine vollständige Liste. Spiele = Pflichtspiele, je nach Quelle leicht abweichend. * nicht nachgeprüft.</p>
+<p>Private Webseite, kein Angebot von Borussia Dortmund.</p>
+<p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
 <script>
+// Name, Spiele, Jahre, Vorher, Heute, Jahrzehnte, * = Spiele ungeprüft
 const d=[
-["Michael Zorc",572,"BVB (seit Profibeginn)","Karriere beendet"],
-["Mats Hummels",508,"FC Bayern","Karriere beendet"],
-["Roman Weidenfeller",453,"1. FC Kaiserslautern","Karriere beendet"],
-["Marco Reus",429,"Bor. Mönchengladbach","LA Galaxy"],
-["Stefan Reuter",421,"Juventus","Karriere beendet"],
-["Lars Ricken",407,"BVB-Jugend","Karriere beendet"],
-["Dedê",398,"Atlético Mineiro","Karriere beendet"],
-["Łukasz Piszczek",382,"Hertha BSC","Karriere beendet"],
-["Sebastian Kehl",362,"SC Freiburg","Karriere beendet"],
-["Marcel Schmelzer",344,"BVB-Jugend","Karriere beendet"],
-["Julian Brandt",307,"Bayer Leverkusen","Ajax Amsterdam"],
-["Christian Wörns",303,"Paris Saint-Germain","Karriere beendet"],
-["Andreas Möller",301,"Eintracht Frankfurt","Karriere beendet"],
-["Robert Lewandowski","187*","Lech Posen","Chicago Fire"],
-["Jadon Sancho","158*","Manchester City (Jugend)","Vereinslos"],
-["Jude Bellingham","132*","Birmingham City","Real Madrid*"],
-["Erling Haaland","89*","RB Salzburg","Manchester City*"]
+["Michael Zorc",572,"1981–1998","BVB (seit Profibeginn)","Karriere beendet","80 90"],
+["Mats Hummels",508,"2008–16, 2019–24","FC Bayern","Karriere beendet","00 10 20"],
+["Roman Weidenfeller",453,"2002–2018","1. FC Kaiserslautern","Karriere beendet","00 10"],
+["Marco Reus",429,"2012–2024","Bor. Mönchengladbach","LA Galaxy","10 20"],
+["Stefan Reuter",421,"1992–2004","Juventus","Karriere beendet","90 00"],
+["Lars Ricken",407,"1993–2008","BVB-Jugend","Karriere beendet","90 00"],
+["Dedê",398,"1998–2011","Atlético Mineiro","Karriere beendet","90 00 10"],
+["Łukasz Piszczek",382,"2010–2021","Hertha BSC","Karriere beendet","10 20"],
+["Sebastian Kehl",362,"2002–2015","SC Freiburg","Karriere beendet","00 10"],
+["Marcel Schmelzer",344,"2008–2022","BVB-Jugend","Karriere beendet","00 10 20"],
+["Julian Brandt",307,"2019–2026","Bayer Leverkusen","Ajax Amsterdam","10 20"],
+["Christian Wörns",303,"1999–2008","Paris Saint-Germain","Karriere beendet","90 00"],
+["Andreas Möller",301,"1988–90, 1994–2000","Eintracht Frankfurt","Karriere beendet","80 90 00"],
+["Robert Lewandowski",187,"2010–2014","Lech Posen","Chicago Fire","10","*"],
+["Jadon Sancho",158,"2017–21, 2024","Man City (Jugend)","Vereinslos","10 20","*"],
+["Jude Bellingham",132,"2020–2023","Birmingham City","Real Madrid*","20","*"],
+["Erling Haaland",89,"2020–2022","RB Salzburg","Manchester City*","20","*"]
 ];
-let k=1,a=false;
-const n=v=>parseInt(v);
+let era="";
+[["","Alle"],["80","80er"],["90","90er"],["00","2000er"],["10","2010er"],["20","2020er"]].forEach(([v,t])=>{
+ const b=document.createElement("button");b.className="f";b.textContent=t;b.setAttribute("aria-pressed",v==="");
+ b.onclick=()=>{era=v;[...f.children].forEach(x=>x.setAttribute("aria-pressed",x===b));r()};f.append(b)});
 function r(){
- const s=q.value.toLowerCase();
- b.innerHTML=d.filter(x=>x.join(" ").toLowerCase().includes(s))
- .sort((x,y)=>(k==1?n(x[1])-n(y[1]):x[k].localeCompare(y[k],"de"))*(a?1:-1))
- .map(x=>"<tr><td>"+x.join("</td><td>")+"</td></tr>").join("")||"<tr><td colspan=4>Kein Treffer. Versuch einen anderen Namen.</td></tr>";
+ const t=q.value.toLowerCase();
+ const l=d.filter(p=>(!era||p[5].split(" ").includes(era))&&[p[0],p[3],p[4]].join(" ").toLowerCase().includes(t))
+ .sort((a,b)=>s.value==="g"?b[1]-a[1]:a[0].localeCompare(b[0],"de"));
+ c.textContent=l.length?l.length+" Spieler":"Kein Treffer. Ändere Suche oder Jahrzehnt.";
+ g.innerHTML=l.map(p=>`<article><div class="n">${p[1]}${p[6]||""}</div><small>Spiele für den BVB</small><h2>${p[0]}</h2><small>${p[2]}</small><dl><dt>Vorher</dt><dd>${p[3]}</dd><dt>Heute</dt><dd>${p[4]}</dd></dl></article>`).join("");
 }
-q.oninput=r;
-document.querySelectorAll("th button").forEach(t=>t.onclick=()=>{const i=+t.dataset.i;a=k==i?!a:i!=1;k=i;r()});
-r();
+q.oninput=s.onchange=r;r();
 </script></body></html>
