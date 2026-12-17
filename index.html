@@ -1,16 +1,61 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testseite</title>
-  <style>
-    html { color-scheme: light; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           background: #fff; color: #222; font-family: system-ui, sans-serif; }
-  </style>
-</head>
-<body>
-  <p>Es funktioniert!</p>
-</body>
-</html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BVB-Spieler im Überblick</title>
+<style>
+:root{--g:#fde100;--s:#111;color-scheme:light}
+body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:var(--s)}
+header{background:var(--g);padding:2rem 1rem;border-bottom:8px solid var(--s)}
+main,header div{max-width:900px;margin:auto}
+h1{margin:0;font-size:clamp(1.8rem,6vw,3rem)}
+main{padding:1rem}
+input{width:100%;box-sizing:border-box;padding:.7rem;font-size:1rem;border:2px solid var(--s);border-radius:6px}
+.t{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{text-align:left;padding:.55rem;border-bottom:1px solid #ddd}
+th{background:var(--s);color:var(--g)}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--g)}
+tbody tr:hover{background:#fff8b8}
+small{color:#555}
+</style></head><body>
+<header><div><h1>Schwarzgelbe Gesichter</h1><p>Ausgewählte BVB-Spieler der letzten 40 Jahre</p></div></header>
+<main>
+<input id="q" type="search" placeholder="Name oder Verein suchen" aria-label="Suchen">
+<div class="t"><table><thead><tr>
+<th><button data-i="0">Spieler ↕</button></th><th><button data-i="1">BVB-Spiele ↕</button></th><th><button data-i="2">Vorher ↕</button></th><th><button data-i="3">Heute ↕</button></th>
+</tr></thead><tbody id="b"></tbody></table></div>
+<p><small>Testseite, Stand Dezember 2026. Auswahl, keine vollständige Liste. Pflichtspiele, je nach Quelle leicht abweichend. * Zahl nicht nachgeprüft.</small></p>
+</main>
+<script>
+const d=[
+["Michael Zorc",572,"BVB (seit Profibeginn)","Karriere beendet"],
+["Mats Hummels",508,"FC Bayern","Karriere beendet"],
+["Roman Weidenfeller",453,"1. FC Kaiserslautern","Karriere beendet"],
+["Marco Reus",429,"Bor. Mönchengladbach","LA Galaxy"],
+["Stefan Reuter",421,"Juventus","Karriere beendet"],
+["Lars Ricken",407,"BVB-Jugend","Karriere beendet"],
+["Dedê",398,"Atlético Mineiro","Karriere beendet"],
+["Łukasz Piszczek",382,"Hertha BSC","Karriere beendet"],
+["Sebastian Kehl",362,"SC Freiburg","Karriere beendet"],
+["Marcel Schmelzer",344,"BVB-Jugend","Karriere beendet"],
+["Julian Brandt",307,"Bayer Leverkusen","Ajax Amsterdam"],
+["Christian Wörns",303,"Paris Saint-Germain","Karriere beendet"],
+["Andreas Möller",301,"Eintracht Frankfurt","Karriere beendet"],
+["Robert Lewandowski","187*","Lech Posen","Chicago Fire"],
+["Jadon Sancho","158*","Manchester City (Jugend)","Vereinslos"],
+["Jude Bellingham","132*","Birmingham City","Real Madrid*"],
+["Erling Haaland","89*","RB Salzburg","Manchester City*"]
+];
+let k=1,a=false;
+const n=v=>parseInt(v);
+function r(){
+ const s=q.value.toLowerCase();
+ b.innerHTML=d.filter(x=>x.join(" ").toLowerCase().includes(s))
+ .sort((x,y)=>(k==1?n(x[1])-n(y[1]):x[k].localeCompare(y[k],"de"))*(a?1:-1))
+ .map(x=>"<tr><td>"+x.join("</td><td>")+"</td></tr>").join("")||"<tr><td colspan=4>Kein Treffer. Versuch einen anderen Namen.</td></tr>";
+}
+q.oninput=r;
+document.querySelectorAll("th button").forEach(t=>t.onclick=()=>{const i=+t.dataset.i;a=k==i?!a:i!=1;k=i;r()});
+r();
+</script></body></html>
